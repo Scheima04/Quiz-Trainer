@@ -60,7 +60,12 @@ Spalten, getrennt durch `;`:
 
 ## Fehlerbehandlung
 
-Fehlerhafte Fragen in der CSV-Datei (zum Beispiel eine fehlende Spalte oder eine ungültige Lösung) lösen einen KeyError aus. Das Programm fängt ihn mit try/except ab, zeigt die Meldung «Diese Frage ist fehlerhaft und wird übersprungen.» und macht mit der nächsten Frage weiter. Übersprungene Fragen zählen nicht im Ergebnis.
+Fehlerhafte Fragen werden an zwei Stellen abgefangen, damit das Programm nicht abstürzt:
+
+- Beim Laden (`questions.py`): Hat eine Zeile in der CSV-Datei nicht die richtige Anzahl Spalten, wird sie übersprungen.
+- Beim Quiz (`run_quiz` in `ask.py`): Vor jeder Frage wird geprüft, ob die Lösung zum Fragetyp passt (`a`–`b` bei Wahr/Falsch, `a`–`c` bei Multiple Choice). Gross- und Kleinschreibung und Leerzeichen spielen dabei keine Rolle. Fehlt trotzdem ein Wert, wird der KeyError mit try/except abgefangen.
+
+In beiden Fällen erscheint eine Meldung, und das Quiz geht mit der nächsten Frage weiter. Übersprungene Fragen zählen nicht im Ergebnis.
 
 ## Teamarbeit
 

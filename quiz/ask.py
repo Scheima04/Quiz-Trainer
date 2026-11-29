@@ -89,13 +89,16 @@ def run_quiz(questions, category):
     asked = 0
 
     for question in get_category_questions(questions, category):
-        # Vorher prüfen, damit eine kaputte Frage gar nicht gestellt wird.
-        if not has_valid_solution(question):
-            print("Diese Frage ist fehlerhaft und wird übersprungen.")
-            continue
-
-        # Sicherheitsnetz, falls trotzdem ein Schlüssel fehlt.
+        # Alles im try, damit auch ein fehlender Schlüssel abgefangen wird.
         try:
+            # "A" oder " a " in der CSV soll auch als "a" gelten.
+            question["solution"] = question["solution"].strip().lower()
+
+            # Vorher prüfen, damit eine kaputte Frage gar nicht gestellt wird.
+            if not has_valid_solution(question):
+                print("Diese Frage ist fehlerhaft und wird übersprungen.")
+                continue
+
             if question["type"] == "True/False":
                 is_correct = ask_true_false(question)
             else:
