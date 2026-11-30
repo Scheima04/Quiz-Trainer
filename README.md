@@ -85,7 +85,7 @@ In beiden Fällen erscheint eine Meldung, und das Quiz geht mit der nächsten Fr
 |---|---|
 | 1, 2, 3 | Dina Dzeliloska |
 | 4, 5, 6 | Angela Davidovska |
-| 7, 8, 9 | Scheima Gheriani |
+| 7, 8, 9, 13 | Scheima Gheriani |
 | 10, 11, 12 | Besarta Sejdija |
 
 ---
