@@ -162,30 +162,22 @@ def add_question(questions):
 
 # US2: Kategorie auswählen
 
-def kategorie_auswaehlen(Quizes):
-    kategorien = []
+def kategorie_auswaehlen(quizzes):
+    """Zeigt Kategorien an und gibt die ausgewählte Kategorie zurück."""
 
-    # Kategorien aus den geladenen Fragen sammeln
-    for quiz in Quizes:
-        kategorie = quiz["category"]
-        if kategorie not in kategorien:
-            kategorien.append(kategorie)
+    # Vorhandene Kategorien ohne Duplikate sammeln
+    kategorien = get_existing_categories(quizzes)
 
     # Prüfen, ob Kategorien vorhanden sind
     if kategorien == []:
         print("Keine Kategorien vorhanden.")
         return None
 
-    # Kategorien nummerieren und anzeigen
-    nummer = 1
-    for kategorie in kategorien:
-        print(nummer, kategorie)
-        nummer = nummer + 1
-
-    # Gültige Kategorienummern sammeln
+    # Kategorien anzeigen und gültige Nummern sammeln
     nummern = []
     nummer = 1
     for kategorie in kategorien:
+        print(nummer, kategorie)
         nummern.append(str(nummer))
         nummer = nummer + 1
 
