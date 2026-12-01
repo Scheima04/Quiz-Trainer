@@ -1,10 +1,11 @@
 # Quiz Trainer
 
-Der Quiz Trainer ist ein Python-Programm. Der Nutzer wählt eine Kategorie, beantwortet Multiple-Choice und Wahr/Falsch Fragen und sieht am Schluss sein Ergebnis. Zusätzlich kann er eigene Kategorien und Fragen hinzufügen. Die Fragen werden in einer CSV-Datei gespeichert.
+Der Quiz Trainer ist ein Python-Programm. Der Nutzer wählt eine Kategorie, beantwortet Multiple-Choice und Wahr/Falsch Fragen und sieht am Schluss sein Ergebnis. Zusätzlich kann er eigene Kategorien und Fragen hinzufügen und ganze Quiz löschen. Die Fragen werden in einer CSV-Datei gespeichert.
 
 ## Funktionen
 
-- Hauptmenü: Quiz starten, Kategorie hinzufügen, Frage hinzufügen, Programm beenden.
+- Hauptmenü: Quiz starten, Kategorie hinzufügen, Frage hinzufügen, Quiz löschen, Programm beenden.
+- Ein Quiz (Kategorie mit allen Fragen) nach Bestätigung löschen.
 - Kategorie auswählen und die dazugehörigen Fragen nacheinander beantworten.
 - Feedback nach jeder Antwort (richtig / falsch inkl. Lösung).
 - Ergebnis mit Anzahl richtiger Antworten und Prozent.
@@ -92,19 +93,21 @@ In beiden Fällen erscheint eine Meldung, und das Quiz geht mit der nächsten Fr
 
 ## 1 – Hauptmenü
 
-**Als Nutzer möchte ich das Hauptmenü sehen, damit ich auswählen kann, ob ich das Quiz starten, eine Kategorie oder eine Frage hinzufügen oder das Programm beenden möchte.**
+**Als Nutzer möchte ich das Hauptmenü sehen, damit ich auswählen kann, ob ich das Quiz starten, eine Kategorie oder eine Frage hinzufügen, ein Quiz löschen oder das Programm beenden möchte.**
 
 Akzeptanzkriterien:
 - Das Hauptmenü wird beim Start der Anwendung angezeigt.
-- Jede der vier Optionen wird auf einer eigenen Zeile angezeigt:
+- Jede der fünf Optionen wird auf einer eigenen Zeile angezeigt:
   - «1. Quiz starten»
   - «2. Kategorie hinzufügen»
   - «3. Frage hinzufügen»
-  - «4. Programm beenden»
+  - «4. Quiz löschen»
+  - «5. Programm beenden»
 - Die Kategorieauswahl des Quiz wird angezeigt, wenn der Nutzer die Option 1 («Quiz starten») im Hauptmenü auswählt.
 - Die Eingabe einer neuen Kategorie wird gestartet, wenn der Nutzer die Option 2 («Kategorie hinzufügen») im Hauptmenü auswählt.
 - Die Eingabe einer neuen Quizfrage wird gestartet, wenn der Nutzer die Option 3 («Frage hinzufügen») im Hauptmenü auswählt.
-- Das Programm wird beendet, wenn der Nutzer die Option 4 («Programm beenden») im Hauptmenü auswählt.
+- Die Auswahl eines Quiz zum Löschen wird gestartet, wenn der Nutzer die Option 4 («Quiz löschen») im Hauptmenü auswählt.
+- Das Programm wird beendet, wenn der Nutzer die Option 5 («Programm beenden») im Hauptmenü auswählt.
 - Bei einer ungültigen Eingabe erscheint «Ungültige Eingabe» und das Hauptmenü wird erneut angezeigt.
 
 ## 2 – Kategorie auswählen
@@ -229,16 +232,17 @@ Akzeptanzkriterien:
 **Als Nutzer möchte ich den Quiz Trainer über das Hauptmenü beenden können, damit ich das Programm schliessen kann, wenn ich fertig bin.**
 
 Akzeptanzkriterien:
-- Im Hauptmenü wird die Option «4. Programm beenden» angezeigt.
-- Der Nutzer kann das Programm durch Eingabe von 4 beenden.
+- Im Hauptmenü wird die Option «5. Programm beenden» angezeigt.
+- Der Nutzer kann das Programm durch Eingabe von 5 beenden.
 - Vor dem Beenden erscheint eine kurze Abschiedsmeldung «Auf Wiedersehen!».
 - Nach der Auswahl wird das Programm beendet und es werden keine weiteren Quizfragen angezeigt.
 - Bereits gespeicherte Quizfragen bleiben in der CSV-Datei erhalten.
 
- ## 13 – Quiz löschen
+## 13 – Quiz löschen
 
 **Als Nutzer möchte ich ein bestehendes Quiz löschen können, damit ich nicht mehr benötigte Quiz entfernen und meine Quizsammlung übersichtlich halten kann.**
 
+Akzeptanzkriterien:
 - Im Hauptmenü steht die Option «Quiz löschen» zur Verfügung.
 - Die verfügbaren Quiz werden angezeigt.
 - Der Nutzer kann das gewünschte Quiz auswählen.
