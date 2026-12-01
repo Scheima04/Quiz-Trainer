@@ -28,7 +28,7 @@ def hauptmenue():
             # Kategorie auswählen
             kategorie = kategorie_auswaehlen(questions)
             # Quiz nur starten, wenn eine Kategore ausgewählt wurde
-            if kategorie != None:
+            if kategorie is not None:
                 run_quiz(questions, kategorie)
 
         elif auswahl == "2":
