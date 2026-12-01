@@ -6,7 +6,9 @@ from quiz.manage import kategorie_auswaehlen, add_category, add_question
 from quiz.questions import load_questions
 from quiz.delete import delete_quiz 
 
+
 def hauptmenue():
+    """Zeigt das Hauptmenü und verarbeitet die Nutzereingaben."""
     auswahl = ""
 
     # Das Menü wird wiederholt, bis der Nutzer 5 eingibt.
@@ -19,12 +21,15 @@ def hauptmenue():
         print("5. Programm beenden")
 
         auswahl = input("Bitte wähle eine Option: ")
-        questions = load_questions()  # Fragen aus CSV laden
+        # Fragen aus CSV laden
+        questions = load_questions()
 
         if auswahl == "1":
-            kategorie = kategorie_auswaehlen(questions)  # Kategorie auswählen
+            # Kategorie auswählen
+            kategorie = kategorie_auswaehlen(questions)
+            # Quiz nur starten, wenn eine Kategore ausgewählt wurde
             if kategorie != None:
-                run_quiz(questions, kategorie)  # Quiz starten
+                run_quiz(questions, kategorie)
 
         elif auswahl == "2":
             print("Kategorie hinzufügen")
@@ -43,5 +48,3 @@ def hauptmenue():
 
         else:
             print("Ungültige Eingabe")
-
-
