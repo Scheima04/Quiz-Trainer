@@ -158,10 +158,7 @@ def add_question(questions):
             break      
 
 
-
-
 # US2: Kategorie auswählen
-
 def kategorie_auswaehlen(quizzes):
     """Zeigt Kategorien an und gibt die ausgewählte Kategorie zurück."""
 
