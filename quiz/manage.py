@@ -17,7 +17,7 @@ def ask_text(prompt):
 
 
 # Funktion prüft die eingegebene Auswahl und gibt den passenden Wert
-# zurück. (Dictionary)
+# aus dem Dictionaryzurück.
 def ask_choice(prompt, choices):
     while True:
         answer = input(prompt)
@@ -84,9 +84,7 @@ def create_question(questions, category):
 
 
 # Funktion speichert die neu hinzugefügte Frage in der CSV-Datei.
-def save_to_csv(questions):
-    question = questions[-1]
-
+def save_to_csv(question):
     with open("quiz/quiz_9_fragen.csv", "a", encoding="utf-8") as outfile:
         outfile.write(
             question["ID"] + ";" +
@@ -122,21 +120,19 @@ def add_category(questions):
     # Exception Handling
     try:
         new_question = create_question(questions, name)
-        save_to_csv([new_question])
+        save_to_csv(new_question)
 
     # Fängt den Fehler ab, wenn die ID (der gelesene Text)
     # nicht in eine Zahl umgewandelt werden kann.
     except ValueError:
-        print("Die neue Kategorie konnte leider nicht erstellt "
-              "werden, da die ID nicht in eine Zahl umgewandelt "
-              "werden konnte. Bitte prüfen Sie deshalb die ID.")
+        print("Bei der Erstellung der neuen Kategorie ist ein Fehler"
+              " aufgetreten. Die Kategorie wurde nicht hinzugefügt.")
         return
 
     # Fängt Fehler beim Öffnen oder Schreiben der CSV-Datei ab.
     except OSError:
-        print("Die neue Kategorie konnte leider nicht gespeichert "
-              "werden. Bitte überprüfen Sie, ob die Datei noch vorhanden "
-              "ist und darin etwas gespeichert werden kann.")
+        print("Beim Speichern der neuen Kategorie ist ein Fehler "
+              "aufgetreten. Die Kategorie wurde nicht hinzugefügt.")
         return
 
     questions.append(new_question)
@@ -166,25 +162,22 @@ def add_question(questions):
     # Zusätzliche Funktion, um mehrere Fragen in der gleichen Kategorie
     # hinzuzufügen, ohne die Kategorie erneut auswählen zu müssen.
     while True:
-
         # Exception Handling
         try:
             new_question = create_question(questions, category)
-            save_to_csv([new_question])
+            save_to_csv(new_question)
 
         # Fängt den Fehler ab, wenn die ID (der gelesene Text)
         # nicht in eine Zahl umgewandelt werden kann.
         except ValueError:
-            print("Die neue Frage konnte leider nicht hinzugefügt werden, "
-                  "da die ID nicht in eine Zahl umgewandelt werden konnte. "
-                  "Bitte prüfen Sie deshalb die ID.")
+            print("Bei der Erstellung der neuen Frage ist ein Fehler "
+                  "aufgetreten. Die Frage wurde nicht hinzugefügt.")
             return
 
         # Fängt Fehler beim Öffnen oder Schreiben der CSV-Datei ab.
         except OSError:
-            print("Die neue Frage konnte leider nicht gespeichert werden. "
-                  "Bitte überprüfen Sie, ob die Datei noch vorhanden ist "
-                  "und darin etwas gespeichert werden kann.")
+            print("Beim Speichern der neuen Frage ist ein Fehler "
+                  "aufgetreten. Die Frage wurde nicht hinzugefügt.")
             return
 
         questions.append(new_question)
