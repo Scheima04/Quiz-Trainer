@@ -1,5 +1,5 @@
 # Gemeinsame Hilfsfunktionen für User Story 10 und 11
-# (ask Text, ask_choice, get_existing_categories, create_question,
+# (ask_text, ask_choice, get_existing_categories, create_question,
 # save_to_csv)
 
 
@@ -9,9 +9,9 @@ def ask_text(prompt):
         text = input(prompt)
 
         if text == "" or ";" in text:
-            print("Ungültige Eingabe. Bitte gib deine Frage erneut ein. "
-                  "(Die Eingabe darf nicht leer sein "
-                  "und kein Semikolon (;) enthalten.")
+            print("Ungültige Eingabe. Bitte geben Sie einen gültigen "
+                  "Text ein. (Die Eingabe darf nicht leer sein "
+                  "und kein Semikolon (;) enthalten.)")
         else:
             return text
 
@@ -23,8 +23,8 @@ def ask_choice(prompt, choices):
         answer = input(prompt)
 
         if answer not in choices:
-            print("Ungültige Eingabe. Bitte wähle eine der angegebenen "
-                  "Nummern und versuche es erneut.")
+            print("Ungültige Eingabe. Bitte wählen Sie eine der angegebenen "
+                  "Nummern und versuchen Sie es erneut.")
         else:
             return choices[answer]
 
@@ -45,9 +45,9 @@ def get_existing_categories(questions):
 # Lösung und eigener ID.
 def create_question(questions, category):
     question_type = ask_choice(
-        "Welchen Fragetyp möchtest du wählen, 1. Multiple Choice "
-        "oder 2. True/False?: ", {"1": "Multiple Choice", "2": "True/False"})
-    text = ask_text("Wie lautet deine neue Quizfrage?: ")
+        "Welchen Fragetyp möchten Sie wählen? 1. Multiple Choice "
+        "oder 2. True/False: ", {"1": "Multiple Choice", "2": "True/False"})
+    text = ask_text("Wie lautet Ihre neue Quizfrage?: ")
 
     if question_type == "Multiple Choice":
         options = [ask_text("Antwort 1: "), ask_text("Antwort 2: "),
@@ -57,7 +57,7 @@ def create_question(questions, category):
         options = ["WAHR", "FALSCH", ""]
         letters = {"1": "a", "2": "b"}
 
-    solution = ask_choice("Welche Anwort ist richtig? Gib die "
+    solution = ask_choice("Welche Antwort ist richtig? Geben Sie die "
                           "entsprechende Nummer ein: ", letters)
 
     # Ermittelt die nächste ID, damit jede neue Frage eine eigene
@@ -115,9 +115,9 @@ def add_category(questions):
             print("Ungültige Eingabe. "
                   "Der Kategoriename ist leider nicht "
                   "gültig oder bereits vergeben. "
-                  "Bitte wähle einen anderen Namen.")
+                  "Bitte wählen Sie einen anderen Namen.")
 
-    print("Erstelle die erste Frage für deine neue Kategorie.")
+    print("Erstellen Sie die erste Frage für Ihre neue Kategorie.")
 
     # Exception Handling
     try:
@@ -132,10 +132,10 @@ def add_category(questions):
               "werden konnte. Bitte prüfen Sie deshalb die ID.")
         return
 
-    # Fängt Fehler beim Öffnen oder Lesen der CSV-Datei ab.
+    # Fängt Fehler beim Öffnen oder Schreiben der CSV-Datei ab.
     except OSError:
         print("Die neue Kategorie konnte leider nicht gespeichert "
-              "werden. Bitte überprüfe, ob die Datei noch vorhanden "
+              "werden. Bitte überprüfen Sie, ob die Datei noch vorhanden "
               "ist und darin etwas gespeichert werden kann.")
         return
 
@@ -151,7 +151,7 @@ def add_question(questions):
 
     if categories == []:
         print("Es ist noch keine Kategorie vorhanden. "
-              "Bitte füge zuerst eine Kategorie hinzu.")
+              "Bitte fügen Sie zuerst eine Kategorie hinzu.")
         return
 
     choices = {}
@@ -180,11 +180,11 @@ def add_question(questions):
                   "Bitte prüfen Sie deshalb die ID.")
             return
 
-        # Fängt Fehler beim Öffnen oder Lesen der CSV-Datei ab.
+        # Fängt Fehler beim Öffnen oder Schreiben der CSV-Datei ab.
         except OSError:
             print("Die neue Frage konnte leider nicht gespeichert werden. "
-                  "Bitte überprüfe, ob die Datei noch vorhanden ist "
-                  "und darin etwasgespeichert werden kann.")
+                  "Bitte überprüfen Sie, ob die Datei noch vorhanden ist "
+                  "und darin etwas gespeichert werden kann.")
             return
 
         questions.append(new_question)
@@ -192,7 +192,7 @@ def add_question(questions):
               "und gespeichert.")
 
         add_another_question = ask_choice(
-            "Möchtest du eine weitere Frage in dieser Kategorie hinzufügen? "
+            "Möchten Sie eine weitere Frage in dieser Kategorie hinzufügen? "
             "1. Ja, 2. Nein: ", {"1": "Ja", "2": "Nein"})
 
         if add_another_question == "Nein":
