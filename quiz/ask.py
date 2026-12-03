@@ -5,16 +5,17 @@ from quiz.result import show_result
 # US3: Multiple-Choice-Fragen
 # Zeigt Fragen mit drei Antwortmöglichkeiten und prüft die Antwort.
 def multiple_choice(question):
+    """Zeigt eine Multiple-Choice-Frage an und prüft die Antwort."""
     print(question["question"])
     print("1.", question["option_a"])
     print("2.", question["option_b"])
     print("3.", question["option_c"])
     # Bei einer ungültigen Eingabe wird erneut nach einer Antwort gefragt.
-    answer = input("Deine Antwort (1, 2 oder 3): ")
+    answer = input("Deine Antwort (1, 2 oder 3): ").strip()
 
     while answer != "1" and answer != "2" and answer != "3":
         print("Ungültige Eingabe")
-        answer = input("Deine Antwort (1, 2 oder 3): ")
+        answer = input("Deine Antwort (1, 2 oder 3): ").strip()
 
     if answer == "1":
         selected_answer = "a"
