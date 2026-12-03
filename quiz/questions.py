@@ -1,18 +1,24 @@
-
 # US 9 – Fragen aus CSV laden
 
+
 def load_questions():
+    """Lädt Fragen aus der CSV-Datei und prüft die Spaltenanzahl."""
     questions = []  # Leere Liste erstellen
 
     try:
         # CSV-Datei öffnen
-        with open("quiz/quiz_9_fragen.csv", "r", encoding="utf-8-sig") as file:
+        with open("quiz/quiz_9_fragen.csv", "r",
+                  encoding="utf-8-sig") as file:
 
             # Spaltennamen lesen
             header = file.readline().strip().split(";")
 
             # Jede Frage lesen
             for line in file:
+                # Leere Zeilen überspringen
+                if line.strip() == "":
+                    continue
+
                 values = line.strip().split(";")  # Werte trennen
 
                 # Anzahl der Spalten prüfen
