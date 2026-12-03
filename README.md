@@ -213,7 +213,7 @@ Akzeptanzkriterien:
 - Der Nutzer kann den Frage-Typ (Multiple Choice oder Wahr/Falsch), die Antwortmöglichkeiten und die richtige Lösung festlegen.
 - Die neue Kategorie wird zusammen mit der ersten Frage in der CSV-Datei gespeichert.
 - Die neue Kategorie erscheint anschliessend bei der Kategorieauswahl und bleibt auch nach einem Neustart des Programms verfügbar.
-- Ist der Kategoriename leer oder existiert die Kategorie bereits, erscheint «Ungültige Eingabe» und der Name wird erneut abgefragt.
+- Ist der Kategoriename leer oder bereits vergeben, erscheint «Ungültige Eingabe. Der Kategoriename ist leider nicht gültig oder bereits vergeben. Bitte wähle einen anderen Namen.» und der Name wird erneut abgefragt.
 - Als richtige Lösung sind bei Multiple Choice nur 1–3 gültig, bei Wahr/Falsch nur 1–2. Bei einer anderen Eingabe erscheint «Ungültige Eingabe» und die Lösung wird erneut abgefragt.
 
 ## 11 – Neue Frage hinzufügen

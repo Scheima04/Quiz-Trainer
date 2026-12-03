@@ -112,7 +112,9 @@ def add_category(questions):
         if name not in existing:
             break
         else:
-            print("Diese Kategorie existiert leider bereits. "
+            print("Ungültige Eingabe. "
+                  "Der Kategoriename ist leider nicht "
+                  "gültig oder bereits vergeben. "
                   "Bitte wähle einen anderen Namen.")
 
     print("Erstelle die erste Frage für deine neue Kategorie.")
