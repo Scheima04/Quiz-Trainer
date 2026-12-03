@@ -9,6 +9,7 @@ Der Quiz Trainer ist ein Python-Programm. Der Nutzer wählt eine Kategorie, bean
 - Kategorie auswählen und die dazugehörigen Fragen nacheinander beantworten.
 - Feedback nach jeder Antwort (richtig / falsch inkl. Lösung).
 - Ergebnis mit Anzahl richtiger Antworten und Prozent.
+- Nach der Ergebnisauswertung kann ein weiteres Quiz gestartet werden. Der Punktestand wird auf null zurückgesetzt.
 - In der CSV-Datei sind die Fragen und Kategorien gespeichert.
 - Fehlerhafte Fragen werden übersprungen, das Programm stürzt nicht ab.
 
@@ -61,12 +62,13 @@ Spalten, getrennt durch `;`:
 
 ## Fehlerbehandlung
 
-Fehlerhafte Fragen werden an zwei Stellen abgefangen, damit das Programm nicht abstürzt:
+Das Programm behandelt Fehler beim Laden der Fragen, beim Quizdurchgang und beim Löschen eines Quiz:
 
-- Beim Laden (`questions.py`): Hat eine Zeile in der CSV-Datei nicht die richtige Anzahl Spalten, wird sie übersprungen.
+- Beim Laden (`questions.py`): Leere Zeilen werden übersprungen. Hat eine Zeile nicht die richtige Anzahl Spalten, erscheint eine Fehlermeldung und die Zeile wird übersprungen. Wird die CSV-Datei nicht gefunden, erscheint eine Fehlermeldung.
 - Beim Quiz (`run_quiz` in `ask.py`): Vor jeder Frage wird geprüft, ob die Lösung zum Fragetyp passt (`a`–`b` bei Wahr/Falsch, `a`–`c` bei Multiple Choice). Gross- und Kleinschreibung und Leerzeichen spielen dabei keine Rolle. Fehlt trotzdem ein Wert, wird der KeyError mit try/except abgefangen.
+- Beim Löschen (`delete.py`): Sind keine Quiz vorhanden, erscheint eine Meldung. Kann die CSV-Datei nicht gespeichert werden, erscheint eine Fehlermeldung. Der Fehler wird mit `OSError` abgefangen.
 
-In beiden Fällen erscheint eine Meldung, und das Quiz geht mit der nächsten Frage weiter. Übersprungene Fragen zählen nicht im Ergebnis.
+Fehlerhafte Fragen werden übersprungen und zählen nicht zum Quiz-Ergebnis.
 
 ## Teamarbeit
 
