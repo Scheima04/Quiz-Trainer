@@ -1,9 +1,11 @@
 import csv
+
 from quiz.manage import kategorie_auswaehlen
 
 
 # US13 - Quiz löschen
 def delete_quiz(questions):
+    """Löscht ein ausgewähltes Quiz nach einer Bestätigung."""
 
     # Prüfen, ob Quiz vorhanden sind
     if len(questions) == 0:
@@ -18,7 +20,6 @@ def delete_quiz(questions):
     bestaetigung = input("Quiz wirklich löschen? (Ja/Nein): ")
 
     if bestaetigung == "Ja":
-
         # Fragen der anderen Kategorien behalten
         neue_fragen = []
 
