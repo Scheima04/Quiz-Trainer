@@ -9,10 +9,13 @@ from quiz.Interface.userInterface import hauptmenue
 
 def main():
     """Startet das Programm mit dem Hauptmenü."""
-    hauptmenue()
+    # Strg+C oder Strg+D beendet das Programm ohne Fehlermeldung.
+    try:
+        hauptmenue()
+    except (KeyboardInterrupt, EOFError):
+        print("\nAuf Wiedersehen!")
 
 
 # Nur ausführen, wenn main.py direkt gestartet wird (python main.py).
 if __name__ == "__main__":
     main()
-    

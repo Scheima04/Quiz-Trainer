@@ -4,7 +4,7 @@
 from quiz.ask import run_quiz
 from quiz.manage import kategorie_auswaehlen, add_category, add_question
 from quiz.questions import load_questions
-from quiz.delete import delete_quiz 
+from quiz.delete import delete_quiz
 
 
 def hauptmenue():
