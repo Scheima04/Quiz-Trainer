@@ -46,8 +46,11 @@ def get_existing_categories(question_list):
 # Lösung und eigener ID.
 def create_question(question_list, category):
     question_type = ask_choice(
-        "Welchen Fragetyp möchten Sie wählen? 1. Multiple Choice "
-        "oder 2. True/False: ", {"1": "Multiple Choice", "2": "True/False"})
+        "Welchen Fragetyp möchten Sie wählen?\n"
+        "1. Multiple Choice\n"
+        "2. True/False\n"
+        "Bitte geben Sie die entsprechende Nummer ein: ",
+        {"1": "Multiple Choice", "2": "True/False"})
     question_text = ask_text("Wie lautet Ihre neue Quizfrage?: ")
 
     if question_type == "Multiple Choice":
@@ -202,8 +205,10 @@ def add_question(question_list):
               "und gespeichert.")
 
         add_another_question = ask_choice(
-            "Möchten Sie eine weitere Frage in dieser Kategorie hinzufügen? "
-            "1. Ja, 2. Nein: ", {"1": "Ja", "2": "Nein"})
+            "Möchten Sie eine weitere Frage in dieser Kategorie hinzufügen?\n"
+            "1. Ja\n"
+            "2. Nein\n"
+            "Ihre Auswahl: ", {"1": "Ja", "2": "Nein"})
 
         if add_another_question == "Nein":
             break
