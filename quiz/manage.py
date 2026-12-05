@@ -32,10 +32,10 @@ def ask_choice(prompt, choices):
 
 # Funktion sammelt alle vorhandenen Kategorien, ohne sie doppelt
 # aufzulisten.
-def get_existing_categories(questions):
+def get_existing_categories(question_list):
     categories = []
 
-    for question in questions:
+    for question in question_list:
         if question["category"] not in categories:
             categories.append(question["category"])
 
@@ -44,11 +44,11 @@ def get_existing_categories(questions):
 
 # Funktion erstellt eine neue Frage mit Fragetyp, Antworten,
 # Lösung und eigener ID.
-def create_question(questions, category):
+def create_question(question_list, category):
     question_type = ask_choice(
         "Welchen Fragetyp möchten Sie wählen? 1. Multiple Choice "
         "oder 2. True/False: ", {"1": "Multiple Choice", "2": "True/False"})
-    text = ask_text("Wie lautet Ihre neue Quizfrage?: ")
+    question_text = ask_text("Wie lautet Ihre neue Quizfrage?: ")
 
     if question_type == "Multiple Choice":
         options = [ask_text("Antwort 1: "), ask_text("Antwort 2: "),
@@ -63,21 +63,21 @@ def create_question(questions, category):
 
     # Ermittelt die nächste ID, damit jede neue Frage eine eigene
     # Nummer erhält.
-    last_used_id = 0
+    highest_id = 0
 
-    for question in questions:
-        number = int(question["ID"])
+    for question in question_list:
+        question_id_number = int(question["ID"])
 
-        if number > last_used_id:
-            last_used_id = number
+        if question_id_number > highest_id:
+            highest_id = question_id_number
 
-    new_id = last_used_id + 1
+    new_id = highest_id + 1
 
     return {
         "ID": str(new_id),
         "category": category,
         "type": question_type,
-        "question": text,
+        "question": question_text,
         "option_a": options[0],
         "option_b": options[1],
         "option_c": options[2],
@@ -102,8 +102,8 @@ def save_to_csv(question):
 # User Story 10: Neue Kategorie hinzufügen
 # Funktion prüft den Kategoriennamen und erstellt die erste
 # Frage für diese Kategorie.
-def add_category(questions):
-    existing = get_existing_categories(questions)
+def add_category(question_list):
+    existing = get_existing_categories(question_list)
 
     # Erstellt eine Liste der vorhandenen Kategorien und verhindert
     # dabei Duplikate, indem Sie die Kategorienamen in Kleinbuchstaben
@@ -117,9 +117,9 @@ def add_category(questions):
         existing_lower.append(category.strip().lower())
 
     while True:
-        name = ask_text("Wie soll die neue Kategorie heissen?: ")
+        category_name = ask_text("Wie soll die neue Kategorie heissen?: ")
 
-        if name.lower() not in existing_lower:
+        if category_name.lower() not in existing_lower:
             break
         else:
             print("Ungültige Eingabe. "
@@ -131,7 +131,7 @@ def add_category(questions):
 
     # Exception Handling
     try:
-        new_question = create_question(questions, name)
+        new_question = create_question(question_list, category_name)
         save_to_csv(new_question)
 
     # Fängt den Fehler ab, wenn die ID (der gelesene Text)
@@ -147,15 +147,15 @@ def add_category(questions):
               "aufgetreten. Die Kategorie wurde nicht hinzugefügt.")
         return
 
-    questions.append(new_question)
+    question_list.append(new_question)
     print("Die neue Kategorie wurde erfolgreich hinzugefügt.")
 
 
 # User Story 11: Neue Frage hinzufügen.
 # Funktion zeigt die vorhandenen Kategorien an und
 # speichert eine neue Frage in der ausgewählten Kategorie.
-def add_question(questions):
-    categories = get_existing_categories(questions)
+def add_question(question_list):
+    categories = get_existing_categories(question_list)
 
     if categories == []:
         print("Es ist noch keine Kategorie vorhanden. "
@@ -181,7 +181,7 @@ def add_question(questions):
     while True:
         # Exception Handling
         try:
-            new_question = create_question(questions, category)
+            new_question = create_question(question_list, category)
             save_to_csv(new_question)
 
         # Fängt den Fehler ab, wenn die ID (der gelesene Text)
@@ -197,7 +197,7 @@ def add_question(questions):
                   "aufgetreten. Die Frage wurde nicht hinzugefügt.")
             return
 
-        questions.append(new_question)
+        question_list.append(new_question)
         print("Die neue Frage wurde erfolgreich hinzugefügt "
               "und gespeichert.")
 
