@@ -34,8 +34,8 @@ def load_questions():
 
                 else:
                     print(f"Zeile mit ID {values[0]} ist fehlerhaft "
-                      "und wird übersprungen.")
-    
+                          "und wird übersprungen.")
+
     # Fehler behandeln, falls Datei fehlt
     except FileNotFoundError:
         print("Fehler: CSV-Datei nicht gefunden.")

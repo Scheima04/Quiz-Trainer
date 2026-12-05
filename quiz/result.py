@@ -2,12 +2,12 @@
 
 def show_result(correct, total):
     """Zeigt die richtigen Antworten und den Prozentwert an."""
-    
+
     # Prozentwert berechnen, wenn Fragen vorhanden sind
-    if total > 0:   
-        percentage = correct / total * 100 
+    if total > 0:
+        percentage = correct / total * 100
     else:
-        percentage = 0                                 
+        percentage = 0
 
     # Ergebnis im Terminal anzeigen
     print("===== QUIZ ERGEBNIS =====")

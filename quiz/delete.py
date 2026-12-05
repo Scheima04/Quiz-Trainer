@@ -19,7 +19,7 @@ def delete_quiz(questions):
     print("Ausgewähltes Quiz:", kategorie)
     bestaetigung = input("Quiz wirklich löschen? (Ja/Nein): ")
 
-    if bestaetigung == "Ja":
+    if bestaetigung.strip().lower() == "ja":
         # Fragen der anderen Kategorien behalten
         neue_fragen = []
 

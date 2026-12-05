@@ -115,21 +115,3 @@ def run_quiz(questions, category):
     # US 7 - Zeigt Ergebnis an.
     show_result(correct, asked)
     return correct, asked
-
-
-# Kleine Tests ohne Eingabe. Start im Projektordner mit:
-# python -m quiz.ask
-if __name__ == "__main__":
-    test_questions = [
-        {"category": "A", "type": "True/False", "solution": "a"},
-        {"category": "A", "type": "True/False", "solution": "c"},
-        {"category": "B", "type": "Multiple Choice", "solution": "c"},
-        {"category": "B", "type": "Multiple Choice", "solution": "d"},
-    ]
-
-    print("has_valid_solution (erwartet: True False True False):")
-    for test_question in test_questions:
-        print(has_valid_solution(test_question))
-
-    print("get_category_questions (erwartet: 2):")
-    print(len(get_category_questions(test_questions, "A")))
