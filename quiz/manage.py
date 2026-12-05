@@ -6,7 +6,8 @@
 # Funktion fragt einen Text ab und prüft, ob die Eingabe gültig ist.
 def ask_text(prompt):
     while True:
-        text = input(prompt)
+        # strip() entfernt Leerzeichen am Anfang und Ende.
+        text = input(prompt).strip()
 
         if text == "" or ";" in text:
             print("Ungültige Eingabe. Bitte geben Sie einen gültigen "
@@ -17,14 +18,14 @@ def ask_text(prompt):
 
 
 # Funktion prüft die eingegebene Auswahl und gibt den passenden Wert
-# aus dem Dictionaryzurück.
+# aus dem Dictionary zurück.
 def ask_choice(prompt, choices):
     while True:
         answer = input(prompt)
 
         if answer not in choices:
-            print("Ungültige Eingabe. Bitte wählen Sie eine der angegebenen "
-                  "Nummern und versuchen Sie es erneut.")
+            print("Ungültige Eingabe. Bitte wählen Sie eine der "
+                  "angegebenen Nummern und versuchen Sie es erneut.")
         else:
             return choices[answer]
 
@@ -104,10 +105,21 @@ def save_to_csv(question):
 def add_category(questions):
     existing = get_existing_categories(questions)
 
+    # Erstellt eine Liste der vorhandenen Kategorien und verhindert
+    # dabei Duplikate, indem Sie die Kategorienamen in Kleinbuchstaben
+    # umwandelt und Leerzeichen entfernt.
+    # existing_lower ist die Vergleichsliste, um die vorhandenen
+    # Kategorien zu vergleichen, ohne ihre ursprünglichen Namen
+    # zu verändern.
+    existing_lower = []
+
+    for category in existing:
+        existing_lower.append(category.strip().lower())
+
     while True:
         name = ask_text("Wie soll die neue Kategorie heissen?: ")
 
-        if name not in existing:
+        if name.lower() not in existing_lower:
             break
         else:
             print("Ungültige Eingabe. "
@@ -152,8 +164,13 @@ def add_question(questions):
 
     choices = {}
 
+    # Hier wird mit den Nummern die Auswahl ohne erneutes
+    # Eintippen des Kategorienamens ermöglicht.
     for i in range(len(categories)):
+        # i + 1, damit die Nummerierung bei 1 beginnt und nicht bei 0.
         print(f"{i + 1}. {categories[i]}")
+        # Fügt dem choices-Dictionary die Nummer als Schlüssel
+        # und den Kategorienamen als Wert hinzu.
         choices[str(i + 1)] = categories[i]
 
     category = ask_choice(
