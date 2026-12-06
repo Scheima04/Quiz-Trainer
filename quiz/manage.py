@@ -21,7 +21,7 @@ def ask_text(prompt):
 # aus dem Dictionary zurück.
 def ask_choice(prompt, choices):
     while True:
-        answer = input(prompt)
+        answer = input(prompt).strip()
 
         if answer not in choices:
             print("Ungültige Eingabe. Bitte wählen Sie eine der "
