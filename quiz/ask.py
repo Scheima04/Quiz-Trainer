@@ -28,15 +28,19 @@ def multiple_choice(question):
 
 
 # US 4 - Wahr/Falsch-Fragen
+# Parameter question: eine Frage aus der CSV als Dictionary.
 def ask_true_false(question):
     """Stellt eine Wahr/Falsch-Frage und prüft die Antwort.
 
     Gibt True zurück, wenn die Antwort richtig ist, sonst False.
     """
+    # Übersetzt die Eingabe 1/2 in die Lösung a/b aus der CSV.
     choices = {"1": "a", "2": "b"}
 
-    # Wiederholen, bis 1 oder 2 eingegeben wird (US 4).
+    # Wiederholen, bis 1 oder 2 eingegeben wird.
     while True:
+        # "question" = Spalte mit dem Fragetext
+        # question = diese Frage (CSV-Zeile)
         print(question["question"])
         print("1. Wahr")
         print("2. Falsch")
@@ -47,15 +51,19 @@ def ask_true_false(question):
 
         print("Ungültige Eingabe")
 
+    # Nach dem break (gültige Eingabe): 1/2 -> a/b, mit Lösung aus CSV
+    # vergleichen und True/False an run_quiz zurückgeben.
     return choices[answer] == question["solution"]
 
 
 # US 5 - Feedback nach jeder Antwort
 def show_feedback(is_correct, question):
     """Zeigt an, ob die Antwort richtig war, sonst die Lösung."""
+    # is_correct: True/False von ask_true_false/multiple_choice, via run_quiz.
     if is_correct:
         print("Richtig!")
     else:
+        # Schlüssel zusammenbauen, z.B. "option_" + "a" = "option_a".
         correct_answer = question["option_" + question["solution"]]
 
         # In der CSV steht WAHR/FALSCH, angezeigt wird Wahr/Falsch.
@@ -66,6 +74,8 @@ def show_feedback(is_correct, question):
 
 
 # US 6 - Fehlerhafte Fragen erkennen
+# Prüft, ob die Lösung gültig ist
+# Gibt True zurück, wenn ja, sonst False.
 def has_valid_solution(question):
     """Prüft, ob die Lösung zum Fragetyp passt (a-c bzw. a-b)."""
     if question["type"] == "True/False":
@@ -76,6 +86,9 @@ def has_valid_solution(question):
 # US 6 - Nur die Fragen der gewählten Kategorie
 def get_category_questions(questions, category):
     """Gibt alle Fragen zurück, die zur Kategorie gehören."""
+    # List Comprehension: Nimm jede Frage aus questions,
+    # aber nur wenn ihre Kategorie die gewählte ist,
+    # und pack sie in eine neue Liste.
     return [question for question in questions
             if question["category"] == category]
 
@@ -100,13 +113,17 @@ def run_quiz(questions, category):
                 print("Diese Frage ist fehlerhaft und wird übersprungen.")
                 continue
 
+            # Ergebnis True/False in is_correct, dann an show_feedback.
             if question["type"] == "True/False":
                 is_correct = ask_true_false(question)
             else:
                 is_correct = multiple_choice(question)
             show_feedback(is_correct, question)
+        # Fehlt in der Frage aus der CSV ein Schlüssel (z.B. "solution"),
+        # wird diese Frage übersprungen statt abzustürzen.
         except KeyError:
             print("Diese Frage ist fehlerhaft und wird übersprungen.")
+        # else: nur wenn kein Fehler kam -> Frage zählt.
         else:
             asked += 1
             if is_correct:
