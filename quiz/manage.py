@@ -3,12 +3,14 @@
 # save_to_csv)
 
 
-# Funktion fragt einen Text ab und prüft, ob die Eingabe gültig ist.
 def ask_text(prompt):
+    """Fragt einen Text ab und prüft, ob die Eingabe gültig ist."""
     while True:
-        # strip() entfernt Leerzeichen am Anfang und Ende.
+        # Verhindert Leerzeichen am Anfang und Ende.
         text = input(prompt).strip()
 
+        # Semikolons sind nicht erlaubt, da sie in der CSV-Datei
+        # als Trennzeichen verwendet werden.
         if text == "" or ";" in text:
             print("Ungültige Eingabe. Bitte geben Sie einen gültigen "
                   "Text ein. (Die Eingabe darf nicht leer sein "
@@ -17,9 +19,8 @@ def ask_text(prompt):
             return text
 
 
-# Funktion prüft die eingegebene Auswahl und gibt den passenden Wert
-# aus dem Dictionary zurück.
 def ask_choice(prompt, choices):
+    """Prüft die Nutzereingabe und gibt den entsprechenden Wert zurück."""
     while True:
         answer = input(prompt).strip()
 
@@ -30,9 +31,9 @@ def ask_choice(prompt, choices):
             return choices[answer]
 
 
-# Funktion sammelt alle vorhandenen Kategorien, ohne sie doppelt
-# aufzulisten.
 def get_existing_categories(question_list):
+    """Sammelt alle vorhandenen Kategorien, ohne sie
+    doppelt aufzulisten."""
     categories = []
 
     for question in question_list:
@@ -42,15 +43,16 @@ def get_existing_categories(question_list):
     return categories
 
 
-# Funktion erstellt eine neue Frage mit Fragetyp, Antworten,
-# Lösung und eigener ID.
 def create_question(question_list, category):
+    """Erstellt eine neue Quizfrage mit Fragetyp, Antworten, Lösung
+    und eigener ID."""
     question_type = ask_choice(
         "Welchen Fragetyp möchten Sie wählen?\n"
         "1. Multiple Choice\n"
         "2. True/False\n"
         "Bitte geben Sie die entsprechende Nummer ein: ",
         {"1": "Multiple Choice", "2": "True/False"})
+
     question_text = ask_text("Wie lautet Ihre neue Quizfrage?: ")
 
     if question_type == "Multiple Choice":
@@ -58,6 +60,7 @@ def create_question(question_list, category):
                    ask_text("Antwort 3: ")]
         letters = {"1": "a", "2": "b", "3": "c"}
     else:
+        # Dritte Antwort bleibt leer, wegen der CSV-Struktur.
         options = ["WAHR", "FALSCH", ""]
         letters = {"1": "a", "2": "b"}
 
@@ -87,8 +90,8 @@ def create_question(question_list, category):
         "solution": solution}
 
 
-# Funktion speichert die neu hinzugefügte Frage in der CSV-Datei.
 def save_to_csv(question):
+    """Speichert die neu hinzugefügte Quizfrage in der CSV-Datei."""
     with open("quiz/quiz_9_fragen.csv", "a", encoding="utf-8") as outfile:
         outfile.write(
             question["ID"] + ";" +
@@ -103,17 +106,13 @@ def save_to_csv(question):
 
 
 # User Story 10: Neue Kategorie hinzufügen
-# Funktion prüft den Kategoriennamen und erstellt die erste
-# Frage für diese Kategorie.
 def add_category(question_list):
+    """Erstellt eine neue Kategorie mit einer ersten Quizfrage."""
     existing = get_existing_categories(question_list)
 
-    # Erstellt eine Liste der vorhandenen Kategorien und verhindert
-    # dabei Duplikate, indem Sie die Kategorienamen in Kleinbuchstaben
-    # umwandelt und Leerzeichen entfernt.
-    # existing_lower ist die Vergleichsliste, um die vorhandenen
-    # Kategorien zu vergleichen, ohne ihre ursprünglichen Namen
-    # zu verändern.
+    # Die Vergleichsliste existing_lower verhindert doppelte Kategorienamen
+    # unabhängig von Grossschreibung und Leerzeichen, ohne die ursprünglichen
+    # Kategorienamen zu verändern.
     existing_lower = []
 
     for category in existing:
@@ -137,14 +136,13 @@ def add_category(question_list):
         new_question = create_question(question_list, category_name)
         save_to_csv(new_question)
 
-    # Fängt den Fehler ab, wenn die ID (der gelesene Text)
-    # nicht in eine Zahl umgewandelt werden kann.
+    # Verhindert einen Programmabsturz bei ungültigen vorhandenen IDs.
     except ValueError:
         print("Bei der Erstellung der neuen Kategorie ist ein Fehler"
               " aufgetreten. Die Kategorie wurde nicht hinzugefügt.")
         return
 
-    # Fängt Fehler beim Öffnen oder Schreiben der CSV-Datei ab.
+    # Verhindert einen Programmabsturz bei Problemen mit der CSV-Datei.
     except OSError:
         print("Beim Speichern der neuen Kategorie ist ein Fehler "
               "aufgetreten. Die Kategorie wurde nicht hinzugefügt.")
@@ -155,9 +153,8 @@ def add_category(question_list):
 
 
 # User Story 11: Neue Frage hinzufügen.
-# Funktion zeigt die vorhandenen Kategorien an und
-# speichert eine neue Frage in der ausgewählten Kategorie.
 def add_question(question_list):
+    """Fügt einer vorhandenen Kategorie neue Quizfragen hinzu."""
     categories = get_existing_categories(question_list)
 
     if categories == []:
@@ -167,10 +164,10 @@ def add_question(question_list):
 
     choices = {}
 
-    # Hier wird mit den Nummern die Auswahl ohne erneutes
-    # Eintippen des Kategorienamens ermöglicht.
+    # Hier wird mit den Nummern die Auswahl, ohne erneutes
+    # Eintippen des Kategorienamens, ermöglicht.
     for i in range(len(categories)):
-        # i + 1, damit die Nummerierung bei 1 beginnt und nicht bei 0.
+        # i + 1, damit die Nummerierung bei 1 beginnt statt bei 0.
         print(f"{i + 1}. {categories[i]}")
         # Fügt dem choices-Dictionary die Nummer als Schlüssel
         # und den Kategorienamen als Wert hinzu.
@@ -179,16 +176,15 @@ def add_question(question_list):
     category = ask_choice(
         "Welche Kategorie soll die neue Frage erhalten?: ", choices)
 
-    # Zusätzliche Funktion, um mehrere Fragen in der gleichen Kategorie
-    # hinzuzufügen, ohne die Kategorie erneut auswählen zu müssen.
+    # Ermöglichtmehrere Fragen in der gleichen Kategorie hinzuzufügen,
+    # ohne dass der Nutzer die Kategorie jedes Mal erneut auswählen muss.
     while True:
         # Exception Handling
         try:
             new_question = create_question(question_list, category)
             save_to_csv(new_question)
 
-        # Fängt den Fehler ab, wenn die ID (der gelesene Text)
-        # nicht in eine Zahl umgewandelt werden kann.
+        # Verhindert einen Programmabsturz bei ungültigen vorhandenen IDs.
         except ValueError:
             print("Bei der Erstellung der neuen Frage ist ein Fehler "
                   "aufgetreten. Die Frage wurde nicht hinzugefügt.")
