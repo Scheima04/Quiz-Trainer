@@ -43,6 +43,7 @@ def hauptmenue():
             print("Quiz löschen")
             delete_quiz(questions)
 
+        # Dieser Teil gehört auch zur User Story 12: Programm beenden
         elif auswahl == "5":
             print("Auf Wiedersehen!")
 
